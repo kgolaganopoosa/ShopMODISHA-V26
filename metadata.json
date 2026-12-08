@@ -1,0 +1,6 @@
+{
+  "name": "Arcknowledge - Shop MODISHA",
+  "description": "Community commerce, errand running, events, education finder, mobility tools, and local services PWA for South Africa.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

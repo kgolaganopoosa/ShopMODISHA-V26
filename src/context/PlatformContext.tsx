@@ -20,6 +20,10 @@ import type {
   TicketPurchase,
   UserAccount,
 } from '../types';
+import sneakersImg from '../assets/images/product_streetwear_sneakers_1796691523727.jpg';
+import skincareImg from '../assets/images/product_botanical_skincare_1796691524016.jpg';
+import eventRooftopImg from '../assets/images/event_rooftop_showcase_1796691523471.jpg';
+import adBannerImg from '../assets/images/ad_banner_showcase_1796691523642.jpg';
 
 const STORAGE_KEY = 'arcknowledge_shop_modisha_v1';
 
@@ -123,7 +127,7 @@ const INITIAL_PRODUCTS: BusinessProduct[] = [
     businessName: 'Kicks & Threads Collective',
     name: 'MODISHA Volt Technical Runner Sneakers',
     price: 1290,
-    image: '/src/assets/images/product_streetwear_sneakers_1796691523727.jpg',
+    image: sneakersImg,
     deliveryAvailable: true,
     deliveryFee: 65,
     createdAt: '2026-11-22T09:00:00Z',
@@ -134,7 +138,7 @@ const INITIAL_PRODUCTS: BusinessProduct[] = [
     businessName: 'Moluti Botanicals',
     name: 'Marula & Rooibos Hydration Set (4-Piece)',
     price: 680,
-    image: '/src/assets/images/product_botanical_skincare_1796691524016.jpg',
+    image: skincareImg,
     deliveryAvailable: true,
     deliveryFee: 50,
     createdAt: '2026-11-23T11:00:00Z',
@@ -198,7 +202,7 @@ const INITIAL_EVENTS: PlatformEvent[] = [
     description: 'An evening showcase of local South African streetwear labels, botanical skincare, and live acoustic sets overlooking the Johannesburg skyline.',
     date: '2026-12-19',
     venue: 'Maboneng Rooftop Precinct, Johannesburg',
-    image: '/src/assets/images/event_rooftop_showcase_1796691523471.jpg',
+    image: eventRooftopImg,
     isFree: false,
     ticketPrices: {
       standard: 150,
@@ -312,7 +316,7 @@ const INITIAL_ADS: AdRequest[] = [
     contactEmail: 'ads@origincape.co.za',
     contactPhone: '+27 82 900 1234',
     mode: 'upload',
-    bannerImage: '/src/assets/images/ad_banner_showcase_1796691523642.jpg',
+    bannerImage: adBannerImg,
     weeks: 2,
     totalCost: 100,
     status: 'active',

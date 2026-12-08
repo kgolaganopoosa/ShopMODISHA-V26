@@ -18,6 +18,7 @@ import {
 import { usePlatform } from '../context/PlatformContext';
 import type { AppSection } from '../types';
 import { MainSearchBar } from './MainSearchBar';
+import heroMarketplaceImg from '../assets/images/hero_modisha_marketplace_1796691523890.jpg';
 
 const DIRECTORY_TILES: {
   section: AppSection;
@@ -154,7 +155,7 @@ export const HomeView: React.FC = () => {
 
           <div className="relative min-h-[260px] lg:col-span-5 bg-neutral-900">
             <img
-              src="/src/assets/images/hero_modisha_marketplace_1796691523890.jpg"
+              src={heroMarketplaceImg}
               alt="Arcknowledge Shop MODISHA modern urban marketplace"
               referrerPolicy="no-referrer"
               className="h-full w-full object-cover"

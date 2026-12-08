@@ -1,5 +1,4 @@
 import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
-import { createClient } from '@supabase/supabase-js';
 import type {
   AccountRole,
   AccountStatus,
@@ -403,15 +402,31 @@ const INITIAL_STATE: PlatformState = {
   },
 };
 
+function normalizeAssetUrl(url: string | undefined): string {
+  if (!url) return '';
+  if (url.includes('product_streetwear_sneakers_')) return sneakersImg;
+  if (url.includes('product_botanical_skincare_')) return skincareImg;
+  if (url.includes('event_rooftop_showcase_')) return eventRooftopImg;
+  if (url.includes('ad_banner_showcase_')) return adBannerImg;
+  return url;
+}
+
 function loadInitialState(): PlatformState {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return INITIAL_STATE;
     const parsed = JSON.parse(raw) as Partial<PlatformState>;
-    return {
+    const merged: PlatformState = {
       ...INITIAL_STATE,
       ...parsed,
     };
+    merged.products = merged.products.map((p) => ({ ...p, image: normalizeAssetUrl(p.image) }));
+    merged.events = merged.events.map((e) => ({ ...e, image: normalizeAssetUrl(e.image) }));
+    merged.adRequests = merged.adRequests.map((a) => ({
+      ...a,
+      bannerImage: a.bannerImage ? normalizeAssetUrl(a.bannerImage) : a.bannerImage,
+    }));
+    return merged;
   } catch {
     return INITIAL_STATE;
   }
@@ -1086,6 +1101,7 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       return { ok: false, message: 'Enter a valid Supabase Project URL (https://...) and Anon Key.' };
     }
     try {
+      const { createClient } = await import('@supabase/supabase-js');
       const client = createClient(cleanUrl, cleanKey);
       const { error } = await client.auth.getSession();
       if (error) {
